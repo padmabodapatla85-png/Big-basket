@@ -1,0 +1,60 @@
+import React, { useState } from "react";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+
+import Home from "./Home";
+import Veg from "./Veg";
+import Nonveg from "./Nonveg";
+import Cart from "./Cart";
+import AboutUs from "./AboutUs";
+
+function App() {
+
+  const [cart, setCart] = useState([]);
+
+  const addToCart = (product) => {
+    setCart((prevCart) => {
+      const existing = prevCart.find(
+        (item) => item.id === product.id
+      );
+
+      if (existing) {
+        return prevCart.map((item) =>
+          item.id === product.id
+            ? { ...item, quantity: item.quantity + 1 }
+            : item
+        );
+      }
+
+      return [...prevCart, { ...product, quantity: 1 }];
+    });
+  };
+
+  return (
+    <BrowserRouter>
+
+      <Routes>
+        <Route path="/" element={<Home />} />
+
+        <Route
+          path="/veg"
+          element={<Veg addToCart={addToCart} />}
+        />
+
+        <Route
+          path="/nonveg"
+          element={<Nonveg addToCart={addToCart} />}
+        />
+
+        <Route
+          path="/cart"
+          element={<Cart cart={cart} />}
+        />
+
+        <Route path="/about" element={<AboutUs />} />
+      </Routes>
+
+    </BrowserRouter>
+  );
+}
+
+export default App;
