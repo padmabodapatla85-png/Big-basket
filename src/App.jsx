@@ -1,123 +1,154 @@
+import "./App.css";
 
-import React, { useState } from "react";
 import {
   BrowserRouter,
-  Routes,
+  NavLink,
+  Navigate,
   Route,
-  Link
+  Routes,
 } from "react-router-dom";
 
 import Home from "./Home";
 import Veg from "./Veg";
 import Nonveg from "./Nonveg";
+import Deserts from "./Deserts";
 import Cart from "./Cart";
-import AboutUs from "./AboutUs";
+import Orders from "./Orders";
 
-import "./Home.css";
+import { useSelector } from "react-redux";
+
+import { ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 
 function App() {
 
-  const [cart, setCart] = useState([]);
+  // Get cart items from Redux
+  const cartItems = useSelector(
+    (globalState) => globalState.cart.items
+  );
 
-  // Add products to cart
-  const addToCart = (product) => {
-
-    setCart((prevCart) => {
-
-      const existing = prevCart.find(
-        (item) => item.id === product.id
-      );
-
-      if (existing) {
-        return prevCart.map((item) =>
-          item.id === product.id
-            ? { ...item, quantity: item.quantity + 1 }
-            : item
-        );
-      }
-
-      return [
-        ...prevCart,
-        { ...product, quantity: 1 }
-      ];
-    });
-  };
-
-  // Calculate total cart quantity
-  const cartCount = cart.reduce(
+  // Calculate total quantity of food items
+  const cartCount = cartItems.reduce(
     (total, item) => total + item.quantity,
     0
   );
 
   return (
     <BrowserRouter>
+      <div className="app-container">
 
-      <div className="home">
-
-        {/* Common Navbar */}
-
+        {/* Navigation Bar */}
         <nav className="navbar">
 
-          <Link to="/" className="logo">
-            big<span>basket</span>
-          </Link>
+          <div className="logo">
+            <span className="logo-icon">🍽️</span>
+            <h2>
+              Foodie<span>Change</span>
+            </h2>
+          </div>
 
-          <ul>
-            <li>
-              <Link to="/">Home</Link>
-            </li>
+          <div className="nav-links">
 
-            <li>
-              <Link to="/veg">Vegetables</Link>
-            </li>
+            <NavLink
+              to="/home"
+              className={({ isActive }) =>
+                isActive ? "nav-link active" : "nav-link"
+              }
+            >
+              Home
+            </NavLink>
 
-            <li>
-              <Link to="/nonveg">Non-Veg</Link>
-            </li>
+            <NavLink
+              to="/veg"
+              className={({ isActive }) =>
+                isActive ? "nav-link active" : "nav-link"
+              }
+            >
+              Veg
+            </NavLink>
 
-            <li>
-              <Link to="/about">About Us</Link>
-            </li>
-          </ul>
+            <NavLink
+              to="/nonveg"
+              className={({ isActive }) =>
+                isActive ? "nav-link active" : "nav-link"
+              }
+            >
+              Non-Veg
+            </NavLink>
 
-          <Link to="/cart" className="cart-btn">
-            🛒 My Cart ({cartCount})
-          </Link>
+            <NavLink
+              to="/deserts"
+              className={({ isActive }) =>
+                isActive ? "nav-link active" : "nav-link"
+              }
+            >
+              Deserts
+            </NavLink>
+
+            <NavLink
+              to="/cart"
+              className={({ isActive }) =>
+                isActive ? "nav-link active" : "nav-link"
+              }
+            >
+              🛒 Cart ({cartCount})
+            </NavLink>
+
+            <NavLink
+              to="/orders"
+              className={({ isActive }) =>
+                isActive ? "nav-link active" : "nav-link"
+              }
+            >
+              📦 Orders
+            </NavLink>
+
+          </div>
+
+          <div className="nav-tagline">
+            Fresh Food, Happy Life ❤️
+          </div>
 
         </nav>
 
         {/* Website Pages */}
+        <main>
+          <Routes>
 
-        <Routes>
+            <Route
+              path="/"
+              element={<Navigate to="/home" replace />}
+            />
 
-          <Route
-            path="/"
-            element={<Home />}
-          />
+            <Route path="/home" element={<Home />} />
 
-          <Route
-            path="/veg"
-            element={<Veg addToCart={addToCart} />}
-          />
+            <Route path="/veg" element={<Veg />} />
 
-          <Route
-            path="/nonveg"
-            element={<Nonveg addToCart={addToCart} />}
-          />
+            <Route path="/nonveg" element={<Nonveg />} />
 
-          <Route
-            path="/cart"
-            element={<Cart cart={cart} />}
-          />
+            <Route path="/deserts" element={<Deserts />} />
 
-          <Route
-            path="/about"
-            element={<AboutUs />}
-          />
+            <Route path="/cart" element={<Cart />} />
 
-        </Routes>
+            <Route path="/orders" element={<Orders />} />
+
+            <Route
+              path="*"
+              element={<Navigate to="/home" replace />}
+            />
+
+          </Routes>
+        </main>
 
       </div>
+
+      {/* Toast Notifications */}
+      <ToastContainer
+        position="top-right"
+        autoClose={2000}
+        theme="colored"
+        newestOnTop
+      />
 
     </BrowserRouter>
   );

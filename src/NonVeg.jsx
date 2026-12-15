@@ -1,86 +1,207 @@
 
 import React from "react";
+import { useDispatch } from "react-redux";
+import { toast } from "react-toastify";
+import { addToCart } from "./CartSlice";
 import "./Nonveg.css";
 
-function Nonveg({ addToCart }) {
+function Nonveg() {
+  const dispatch = useDispatch();
 
-  const nonvegItems = [
+  const foods = [
     {
-      id: 101,
-      name: "Chicken",
+      name: "Chicken Curry",
       price: 220,
-      image: "https://images.unsplash.com/photo-1604503468506-a8da13d82791?w=500"
+      rating: "4.8 ⭐",
+      description: "Delicious spicy chicken curry.",
+      image: "https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?w=600"
     },
     {
-      id: 102,
-      name: "Mutton",
-      price: 750,
-      image: "https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?w=500"
+      name: "Chicken Biryani",
+      price: 250,
+      rating: "4.9 ⭐",
+      description: "Traditional aromatic chicken biryani.",
+      image: "https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=600"
     },
     {
-      id: 103,
-      name: "Fish",
-      price: 300,
-      image: "https://images.unsplash.com/photo-1510130387422-82bed34b37e9?w=500"
-    },
-    {
-      id: 104,
-      name: "Prawns",
-      price: 400,
-      image: "https://images.unsplash.com/photo-1565680018434-b513d5e5fd47?w=500"
-    },
-    {
-      id: 105,
-      name: "Chicken Boneless",
+      name: "Grilled Chicken",
       price: 280,
-      image: "https://images.unsplash.com/photo-1532550907401-a500c9a57435?w=500"
+      rating: "4.7 ⭐",
+      description: "Juicy and delicious grilled chicken.",
+      image: "https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?w=600"
     },
     {
-      id: 106,
-      name: "Eggs",
-      price: 70,
-      image: "https://images.unsplash.com/photo-1518569656558-1f25e69d93d7?w=500"
+      name: "Chicken 65",
+      price: 180,
+      rating: "4.6 ⭐",
+      description: "Crispy and spicy chicken starter.",
+      image: "https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?w=600"
+    },
+    {
+      name: "Fish Fry",
+      price: 200,
+      rating: "4.7 ⭐",
+      description: "Crispy fried fish with spices.",
+      image: "https://images.unsplash.com/photo-1510130387422-82bed34b37e9?w=600"
+    },
+    {
+      name: "Mutton Biryani",
+      price: 320,
+      rating: "4.9 ⭐",
+      description: "Flavorful biryani with tender mutton.",
+      image: "https://images.unsplash.com/photo-1563379091339-03246963d51a?w=600"
+    },
+    {
+      name: "Chicken Tikka",
+      price: 240,
+      rating: "4.8 ⭐",
+      description: "Smoky and spicy chicken tikka.",
+      image: "https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?w=600"
+    },
+    {
+      name: "Prawn Fry",
+      price: 290,
+      rating: "4.7 ⭐",
+      description: "Delicious prawns cooked with spices.",
+      image: "https://images.unsplash.com/photo-1559737558-2f5a35f4523b?w=600"
+    },
+    {
+      name: "Egg Curry",
+      price: 150,
+      rating: "4.5 ⭐",
+      description: "Homemade spicy egg curry.",
+      image: "https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?w=600"
+    },
+    {
+      name: "Butter Chicken",
+      price: 270,
+      rating: "4.8 ⭐",
+      description: "Creamy tomato-based chicken curry.",
+      image: "https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?w=600"
+    },
+    {
+      name: "Chicken Shawarma",
+      price: 160,
+      rating: "4.7 ⭐",
+      description: "Delicious chicken wrapped in soft bread.",
+      image: "https://images.unsplash.com/photo-1529006557810-274b9b2fc783?w=600"
+    },
+    {
+      name: "Chicken Nuggets",
+      price: 190,
+      rating: "4.6 ⭐",
+      description: "Golden and crispy chicken nuggets.",
+      image: "https://images.unsplash.com/photo-1562967914-608f82629710?w=600"
+    },
+    {
+      name: "Tandoori Chicken",
+      price: 300,
+      rating: "4.9 ⭐",
+      description: "Traditional tandoori chicken with spices.",
+      image: "https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?w=600"
+    },
+    {
+      name: "Fish Curry",
+      price: 230,
+      rating: "4.7 ⭐",
+      description: "Fresh fish cooked in spicy curry.",
+      image: "https://images.unsplash.com/photo-1510130387422-82bed34b37e9?w=600"
+    },
+    {
+      name: "Chilli Chicken",
+      price: 210,
+      rating: "4.8 ⭐",
+      description: "Indo-Chinese chicken tossed with sauces.",
+      image: "https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?w=600"
+    },
+    {
+      name: "Mutton Curry",
+      price: 310,
+      rating: "4.8 ⭐",
+      description: "Rich and flavorful traditional mutton curry.",
+      image: "https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=600"
+    },
+    {
+      name: "Chicken Fried Rice",
+      price: 200,
+      rating: "4.6 ⭐",
+      description: "Fried rice with chicken and vegetables.",
+      image: "https://images.unsplash.com/photo-1512058564366-18510be2db19?w=600"
+    },
+    {
+      name: "Prawn Biryani",
+      price: 290,
+      rating: "4.8 ⭐",
+      description: "Aromatic rice cooked with delicious prawns.",
+      image: "https://images.unsplash.com/photo-1559737558-2f5a35f4523b?w=600"
     }
   ];
 
+  const handleAddToCart = (food) => {
+    dispatch(
+      addToCart({
+        ...food,
+        id: "nonveg-" + food.name,
+      })
+    );
+
+    toast.success(`${food.name} successfully added to cart! 🛒`);
+  };
+
   return (
-    <div className="nonveg-container">
+    <div className="nonveg-page">
 
-      <h1>Fresh Non-Veg Products</h1>
+      <section className="nonveg-hero">
+      </section>
 
-      <p className="nonveg-subtitle">
-        Fresh and quality non-vegetarian products
-      </p>
+      <section className="nonveg-products" id="nonveg-products">
 
-      <div className="nonveg-grid">
+        <div className="nonveg-heading">
+          <span>OUR NON-VEGETARIAN MENU</span>
+          <h2>Explore Our Delicious Dishes</h2>
+          <p>Discover your favourite non-vegetarian meals.</p>
+        </div>
 
-        {nonvegItems.map((item) => (
+        <div className="nonveg-grid">
 
-          <div className="nonveg-card" key={item.id}>
+          {foods.map((food, index) => (
+            <div className="nonveg-card" key={index}>
 
-            <img src={item.image} alt={item.name} />
+              <div className="nonveg-image">
+                <img src={food.image} alt={food.name} />
+                <span className="nonveg-rating">
+                  {food.rating}
+                </span>
+              </div>
 
-            <h3>{item.name}</h3>
+              <div className="nonveg-details">
+                <h3>{food.name}</h3>
 
-            <p className="nonveg-price">
-              ₹{item.price} / kg
-            </p>
+                <p>{food.description}</p>
 
-            <button
-              className="nonveg-btn"
-              onClick={() => {
-                addToCart(item);
-                alert(item.name + " added to cart!");
-              }}
-            >
-              Add to Cart
-            </button>
+                <div className="nonveg-bottom">
+                  <h4>₹{food.price}</h4>
 
-          </div>
+                  <button
+                    className="add-cart-btn"
+                    onClick={() => handleAddToCart(food)}
+                  >
+                    🛒 Add to Cart
+                  </button>
+                </div>
+              </div>
 
-        ))}
+            </div>
+          ))}
 
-      </div>
+        </div>
+      </section>
+
+      <footer className="nonveg-footer">
+        <h2>🍽️ FoodieHub</h2>
+        <p>Fresh Food, Happy Life ❤️</p>
+        <p>© 2026 FoodieHub. All Rights Reserved.</p>
+      </footer>
 
     </div>
   );
