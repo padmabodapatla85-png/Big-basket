@@ -1,3 +1,4 @@
+
 import "./App.css";
 
 import {
@@ -8,28 +9,23 @@ import {
   Routes,
 } from "react-router-dom";
 
-import Home from "./Home";
-import Veg from "./Veg";
-
-import Deserts from "./Deserts";
-import Cart from "./Cart";
-import Orders from "./Orders";
+import Home from "./Home.jsx";
+import Veg from "./Veg.jsx";
+import Nonveg from "./NonVeg.jsx";
+import Deserts from "./Deserts.jsx";
+import Cart from "./Cart.jsx";
+import Orders from "./Orders.jsx";
 
 import { useSelector } from "react-redux";
 
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-import Nonveg from "./NonVeg";
-
 
 function App() {
-
-  // Get cart items from Redux
   const cartItems = useSelector(
     (globalState) => globalState.cart.items
   );
 
-  // Calculate total quantity of food items
   const cartCount = cartItems.reduce(
     (total, item) => total + item.quantity,
     0
@@ -39,7 +35,6 @@ function App() {
     <BrowserRouter>
       <div className="app-container">
 
-        {/* Navigation Bar */}
         <nav className="navbar">
 
           <div className="logo">
@@ -113,7 +108,6 @@ function App() {
 
         </nav>
 
-        {/* Website Pages */}
         <main>
           <Routes>
 
@@ -123,15 +117,10 @@ function App() {
             />
 
             <Route path="/home" element={<Home />} />
-
             <Route path="/veg" element={<Veg />} />
-
             <Route path="/nonveg" element={<Nonveg />} />
-
             <Route path="/deserts" element={<Deserts />} />
-
             <Route path="/cart" element={<Cart />} />
-
             <Route path="/orders" element={<Orders />} />
 
             <Route
@@ -144,7 +133,6 @@ function App() {
 
       </div>
 
-      {/* Toast Notifications */}
       <ToastContainer
         position="top-right"
         autoClose={2000}

@@ -3,7 +3,7 @@ import React from "react";
 import { useDispatch } from "react-redux";
 import { toast } from "react-toastify";
 import { addToCart } from "./CartSlice";
-import "./Nonveg.css";
+import "./NonVeg.css";
 
 function Nonveg() {
   const dispatch = useDispatch();
@@ -152,6 +152,15 @@ function Nonveg() {
     <div className="nonveg-page">
 
       <section className="nonveg-hero">
+        <span className="nonveg-label">DELICIOUS NON-VEG FOOD</span>
+        <h1>Enjoy Our Delicious Non-Veg Dishes</h1>
+        <p>
+          Discover delicious chicken, fish, mutton and prawn dishes
+          prepared with fresh ingredients and amazing flavours.
+        </p>
+        <a href="#nonveg-products" className="nonveg-shop-btn">
+          Explore Menu
+        </a>
       </section>
 
       <section className="nonveg-products" id="nonveg-products">
@@ -165,7 +174,7 @@ function Nonveg() {
         <div className="nonveg-grid">
 
           {foods.map((food, index) => (
-            <div className="nonveg-card" key={index}>
+            <div className="nonveg-card" key={food.name}>
 
               <div className="nonveg-image">
                 <img src={food.image} alt={food.name} />
@@ -176,7 +185,6 @@ function Nonveg() {
 
               <div className="nonveg-details">
                 <h3>{food.name}</h3>
-
                 <p>{food.description}</p>
 
                 <div className="nonveg-bottom">
