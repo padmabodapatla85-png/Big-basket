@@ -10,7 +10,7 @@ import {
 
 import Home from "./Home";
 import Veg from "./Veg";
-import Nonveg from "./Nonveg";
+
 import Deserts from "./Deserts";
 import Cart from "./Cart";
 import Orders from "./Orders";
@@ -19,6 +19,8 @@ import { useSelector } from "react-redux";
 
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+import Nonveg from "./NonVeg";
+
 
 function App() {
 
